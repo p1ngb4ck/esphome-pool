@@ -148,7 +148,7 @@ other changes do.
 
 ## Branches
 
-One branch per change; `main` contains every branch. Base: ESPHome `dev` at `a5a75738ad`.
+One branch per change; `main` contains every branch. Base: ESPHome `dev` at `994a87176f`.
 
 - `pr/adc` (ESP32-S31): adc: ESP32-S31 support (variant guards, line-fitting calibration).
 - `pr/acs712` (all): `acs712`: ACS712 current sensor (RMS) from ADS1115 bursts, power with a line voltage.
