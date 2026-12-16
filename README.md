@@ -62,7 +62,7 @@ Use your board's pins. S/PDIF out (ESP32-P4): `speaker:` `platform: spdif`, `pin
   [spdif](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/spdif)
   ([options](CONFIGURATION.md#spdif-speaker)).
 - Changes to other topics' components are in their owner repos, under the same branch names: `lvgl`
-  ([dev-lvgl_9.5](https://github.com/p1ngb4ck/dev-lvgl_9.5): `pr/lvgl-color-picker-setters`, `pr/lvgl-keyboard-text`,
+  ([esphome-lvgl](https://github.com/p1ngb4ck/esphome-lvgl): `pr/lvgl-color-picker-setters`, `pr/lvgl-keyboard-text`,
   `pr/lvgl-menu-back-button`), `web_server`
   ([esphome-storage-interface](https://github.com/p1ngb4ck/esphome-storage-interface): `pr/web-server-entity-row-css`,
   in its `main`), `api` ([esphome-network](https://github.com/p1ngb4ck/esphome-network): `pr/api-crash-report-once`,
@@ -82,7 +82,7 @@ Use your board's pins. S/PDIF out (ESP32-P4): `speaker:` `platform: spdif`, `pin
   [pr/zmpt101b](https://github.com/p1ngb4ck/esphome-pool/tree/pr/zmpt101b).
 - Needed repos: [esphome-mipi-display](https://github.com/p1ngb4ck/esphome-mipi-display) (`i2c`); for `spdif`
   [esphome-audio](https://github.com/p1ngb4ck/esphome-audio) (`audio`); for the LVGL fixes
-  [dev-lvgl_9.5](https://github.com/p1ngb4ck/dev-lvgl_9.5) (`lvgl`).
+  [esphome-lvgl](https://github.com/p1ngb4ck/esphome-lvgl) (`lvgl`).
 - All topics together: `github://p1ngb4ck/esphome@dev`.
 
 ---
@@ -170,7 +170,7 @@ One branch per change; `main` contains every branch. Base: ESPHome `dev` at `994
 `pr/spdif` chips: ESP32 chips with PARLIO (C5, C6, H2, P4). The component has no variant check yet: a build for a
 chip without PARLIO fails at compile time, not at validation.
 
-The `pr/lvgl-*` changes are in dev-lvgl_9.5, `pr/web-server-entity-row-css` in esphome-storage-interface and
+The `pr/lvgl-*` changes are in esphome-lvgl, `pr/web-server-entity-row-css` in esphome-storage-interface and
 `pr/api-crash-report-once` in esphome-network, each as upstream plus that change.
 
 `pr/acs712` and `pr/zmpt101b` need `pr/ads1115` (the burst measurement); they are still based on `pr/adc` and are to
