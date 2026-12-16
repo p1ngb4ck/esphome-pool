@@ -50,16 +50,16 @@ Use your board's pins. S/PDIF out (ESP32-P4): `speaker:` `platform: spdif`, `pin
 
 ## Catalog
 - Components (folders on main; options):
-  [acs712](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/acs712)
+  [acs712](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/acs712)
   ([options](CONFIGURATION.md#acs712-sensor)),
-  [zmpt101b](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/zmpt101b)
+  [zmpt101b](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/zmpt101b)
   ([options](CONFIGURATION.md#zmpt101b-sensor)),
-  [ads1115](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/ads1115),
-  [adc](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/adc),
-  [select](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/select),
-  [ir_rf_base](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/ir_rf_base)
+  [ads1115](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/ads1115),
+  [adc](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/adc),
+  [select](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/select),
+  [ir_rf_base](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/ir_rf_base)
   ([changes](CONFIGURATION.md#other-changes)),
-  [spdif](https://github.com/p1ngb4ck/esphome-pool/tree/main/esphome/components/spdif)
+  [spdif](https://github.com/p1ngb4ck/esphome-pool/tree/main/components/spdif)
   ([options](CONFIGURATION.md#spdif-speaker)).
 - Changed here, owned elsewhere: `lvgl` ([esphome-mipi-display](https://github.com/p1ngb4ck/esphome-mipi-display)),
   `web_server` ([esphome-storage-interface](https://github.com/p1ngb4ck/esphome-storage-interface)), `api`
@@ -190,7 +190,7 @@ Everyone this project builds on: [ATTRIBUTIONS.md](https://github.com/p1ngb4ck/e
 
 ## Branch structure
 
-Each `pr/` branch holds one part of this topic on top of upstream and says in its `BRANCH.md` what it is based on.
+Every branch holds only this topic's components in `components/` (for `external_components`); the ESPHome core and every other component come from the installed ESPHome or from the topic repos named above. Each `pr/` branch holds one part of this topic and says in its `BRANCH.md` what it is based on.
 `main` holds all of them.
 
 | Branch | Based on |
