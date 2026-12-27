@@ -34,6 +34,8 @@ float ADS1115Component::request_measurement(uint16_t config_bits, uint8_t conver
 #ifdef USE_ESP32
   // Acquire burst lock (blocking - safe because called from background task)
   // Will wait if RMS measurement is in progress
+  if (this->burst_mutex_ == nullptr)
+    return NAN;
   if (xSemaphoreTake(this->burst_mutex_, portMAX_DELAY) != pdTRUE) {
     ESP_LOGE(TAG, "Failed to acquire burst lock");
     return NAN;
@@ -64,6 +66,8 @@ bool ADS1115Component::do_burst_measurement(ADS1115Multiplexer multiplexer, ADS1
 
   // Acquire lock (blocking - safe because called from background task)
   // Will wait if another measurement is in progress
+  if (this->burst_mutex_ == nullptr)
+    return false;
   if (xSemaphoreTake(this->burst_mutex_, portMAX_DELAY) != pdTRUE) {
     ESP_LOGE(TAG, "Failed to acquire burst lock");
     return false;

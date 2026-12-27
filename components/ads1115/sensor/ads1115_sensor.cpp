@@ -15,7 +15,7 @@ void ADS1115Sensor::setup() {
   this->task_running_ = true;
   xTaskCreatePinnedToCore(sampling_task_, "ads1115_sensor", 4096, this, 1, &this->sampling_task_handle_, 1);
 
-  ESP_LOGD(TAG, "Background sampling task created for '%s'", this->get_name().c_str());
+  ESP_LOGD(TAG, "Background sampling task created for '%s'", LOG_STR_ARG(this->get_log_name()));
 }
 #endif
 
@@ -67,7 +67,7 @@ void ADS1115Sensor::loop() {
       xSemaphoreGive(this->data_mutex_);
 
       if (!std::isnan(voltage)) {
-        ESP_LOGD(TAG, "'%s': Got Voltage=%fV", this->get_name().c_str(), voltage);
+        ESP_LOGD(TAG, "'%s': Got Voltage=%fV", LOG_STR_ARG(this->get_log_name()), voltage);
         this->publish_state(voltage);
       }
     } else {
@@ -88,7 +88,8 @@ void ADS1115Sensor::dump_config() {
 #ifdef USE_ESP32
 void ADS1115Sensor::sampling_task_(void *param) {
   auto *sensor = static_cast<ADS1115Sensor *>(param);
-  ESP_LOGI(TAG, "Background sampling task started for '%s', waiting for triggers", sensor->get_name().c_str());
+  ESP_LOGI(TAG, "Background sampling task started for '%s', waiting for triggers",
+           LOG_STR_ARG(sensor->get_log_name()));
 
   while (sensor->task_running_) {
     // Wait indefinitely for notification from update()
@@ -96,8 +97,7 @@ void ADS1115Sensor::sampling_task_(void *param) {
 
     if (notification_value > 0 && sensor->task_running_) {
       // Perform measurement (will block on burst_mutex_ if RMS measurement in progress)
-      float voltage = sensor->parent_->request_measurement(sensor->multiplexer_, sensor->gain_, sensor->resolution_,
-                                                           sensor->samplerate_);
+      float voltage = sensor->parent_->request_measurement(sensor->config_bits_, sensor->conversion_delay_ms_);
 
       // Store result with mutex protection
       if (sensor->data_mutex_ != nullptr && xSemaphoreTake(sensor->data_mutex_, pdMS_TO_TICKS(100)) == pdTRUE) {
@@ -108,7 +108,7 @@ void ADS1115Sensor::sampling_task_(void *param) {
     }
   }
 
-  ESP_LOGI(TAG, "Background sampling task stopped for '%s'", sensor->get_name().c_str());
+  ESP_LOGI(TAG, "Background sampling task stopped for '%s'", LOG_STR_ARG(sensor->get_log_name()));
   vTaskDelete(nullptr);
 }
 #endif

@@ -78,10 +78,35 @@ speaker:
     sample_rate: 44100
 ```
 
+## `spi_led_strip` light
+
+ESPHome's `spi_led_strip` with two more options:
+
+| Option | Default | Description |
+|---|---|---|
+| `chipset` | `APA102` | `APA102`, `SK9822` or `WS2801`. |
+| `rgb_order` | `BGR`; `RGB` for `WS2801` | `RGB`, `RBG`, `GRB`, `GBR`, `BRG`, `BGR`. |
+
+```yaml
+light:
+  - platform: spi_led_strip
+    name: Strip
+    num_leds: 50
+    data_rate: 1MHz
+    chipset: WS2801
+```
+
 ## Other changes
 
 - `adc` (ESP32): measurements use the calibration scheme for the voltage, also over multiple samples.
 - `ads1115`: `do_burst_measurement()` - several samples on one channel under a lock (used by the RMS sensors).
-- `select`: changing the option list counts a revision; the web server sends only the change to open pages.
-- `lvgl`: the color picker uses LVGL 9.6's flag setters; a keyboard trigger's `text` is its textarea's text (empty
-  without one).
+- `select`: changing the option list counts a revision; the web server sends only the change to open pages. Action
+  `select.option_read` (`id`, `index`): `on_read` with `index`, `option`, `selected`, `on_missing` with `index`.
+- `text`: condition `text.is_empty`.
+- `time` (ESP32): a time zone in the NVS namespace `time` replaces the one of the YAML at boot.
+- `json`: documents up to 80 KB are written whole.
+- `light`: gamma table and brightness code are always built in.
+- `esp32_rmt_led_strip`: buffers allocated at start instead of static ones.
+- `internal_temperature`: the sensor's hardware is released when the component stops.
+- `ir_rf_base`, `ir_rf_proxy`: `USE_IR_RF` whenever the component is loaded; `remote_receiver_id` takes any receiver built
+  on `remote_base`.
